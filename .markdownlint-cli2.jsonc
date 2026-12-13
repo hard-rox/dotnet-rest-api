@@ -1,0 +1,10 @@
+{
+  "globs": ["**/*.md", "!node_modules/**"],
+  "config": {
+    "default": false,
+    "MD009": true,
+    "MD010": true,
+    "MD040": true,
+    "MD047": true
+  }
+}
