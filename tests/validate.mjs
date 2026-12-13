@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skill = join(root, 'skills', 'aspnet-rest-api');
@@ -38,7 +39,7 @@ try {
     cwd, env, encoding: 'utf8', shell: process.platform === 'win32',
   });
 
-  const listing = run(['add', root, '--list'], temporary);
+  const listing = stripVTControlCharacters(run(['add', root, '--list'], temporary));
   assert.match(listing, /Found 1 skill\b/);
   assert.match(listing, /aspnet-rest-api/);
 
