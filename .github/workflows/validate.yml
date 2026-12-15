@@ -23,6 +23,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install skills-ref==0.1.1
-      - run: agentskills validate skills/aspnet-rest-api
+      - run: agentskills validate skills/minimal-rest-api
+      - run: agentskills validate skills/mvc-rest-api
+      - run: agentskills validate skills/rest-analyzer
+      - run: agentskills validate skills/rest-convert
+      - run: agentskills validate skills/rest-init
       - run: npx --yes markdownlint-cli2@0.18.1
       - run: node tests/validate.mjs
