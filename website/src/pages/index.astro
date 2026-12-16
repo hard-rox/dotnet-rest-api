@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, ArrowUpRight, Check, Terminal, ScanLine, FileCode, Blocks, Rocket, GitPullRequest } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import CopyCode from '../components/CopyCode.astro';
+import { skills, href, installCommand, repositoryUrl } from '../lib/content';
+import reviewImage from '../../../docs/screenshots/rest-review-invocation.png';
+import checksImage from '../../../docs/screenshots/rest-review-http-checks.png';
+const icons = [FileCode, Blocks, ScanLine, Rocket, GitPullRequest];
+---
+<Layout>
+  <section class="border-b border-brand-line bg-brand-tint">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+      <p class="flex items-center gap-2 text-xs font-semibold text-brand-subtle"><span class="size-2 rounded-full bg-brand"></span> OPEN SOURCE / AGENT SKILLS</p>
+      <h1 class="my-6 font-display text-[42px] leading-[1.12] font-semibold sm:text-[64px]">ASP.NET Core<br />REST API <span class="text-brand">skills.</span></h1>
+      <p class="text-lg leading-relaxed text-muted sm:text-xl">Your conventions. Your contracts.<br />Five focused workflows for the API you're building.</p>
+      <div class="flex flex-wrap items-center gap-4 mt-7">
+        <a class="inline-flex min-h-12 items-center justify-center gap-5 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-brand-on hover:bg-brand-hover" href={href('install/')}>Get started <ArrowRight size={17} /></a>
+        <a class="inline-flex items-center gap-2 text-sm font-medium text-brand-subtle hover:text-brand" href={repositoryUrl}>Explore on GitHub <ArrowUpRight size={17} /></a>
+      </div>
+      <div class="mt-10 max-w-4xl">
+        <span class="mb-3 flex items-center gap-2 text-xs font-semibold text-brand-subtle"><Terminal size={15} /> INSTALL WHAT YOU NEED</span>
+        <CopyCode text={installCommand} />
+        <p class="mt-3 text-xs text-muted [&_span]:px-2">GitHub Copilot <span aria-hidden="true">/</span> Claude Code <span aria-hidden="true">/</span> Cursor <span aria-hidden="true">/</span> and other compatible agents</p>
+      </div>
+    </div>
+  </section>
+  <section id="skills" class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+    <div class="mb-7 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p class="mb-3 text-xs font-semibold text-brand-subtle">01 / THE TOOLKIT</p><h2 class="font-display text-3xl leading-tight font-semibold">A skill for the task at hand.</h2></div><p class="text-sm text-muted">Install independently.<br />Use together when it makes sense.</p></div>
+    <div class="border-t border-line">
+      {skills.map((skill, index) => {
+        const Icon = icons[index];
+        return <a data-testid="skill-row" class="grid grid-cols-[44px_minmax(0,1fr)_20px] items-center gap-x-4 gap-y-2 border-b border-line px-3 py-6 hover:bg-brand-tint sm:px-4 md:grid-cols-[20px_48px_minmax(180px,1fr)_minmax(170px,1.2fr)_20px] lg:grid-cols-[24px_48px_minmax(190px,1fr)_minmax(180px,1.25fr)_65px_20px] lg:gap-x-6" href={href(`skills/${skill.slug}/`)}>
+          <span class="hidden text-xs text-muted md:block">0{index + 1}</span>
+          <span class="grid size-11 place-items-center rounded-md bg-brand-soft text-brand md:size-12"><Icon size={24} /></span>
+          <div><h3 class="mb-1 font-display text-lg font-semibold lg:text-xl">{skill.title}</h3><code class="font-mono text-xs text-muted">{skill.slug}</code></div>
+          <p class="col-start-2 row-start-2 text-sm text-muted md:col-auto md:row-auto">{skill.summary}</p>
+          <span class="hidden text-xs text-muted uppercase lg:block">{skill.category}</span><ArrowUpRight class="col-start-3 row-start-1 text-brand-subtle md:col-auto md:row-auto" size={20} />
+        </a>;
+      })}
+    </div>
+  </section>
+  <section class="border-y border-brand-line bg-brand-tint">
+    <div class="mx-auto grid max-w-7xl gap-7 px-5 py-12 sm:px-8 md:grid-cols-2 md:gap-16 lg:px-12">
+      <div><p class="mb-3 text-xs font-semibold text-brand-subtle">BUILT AROUND YOUR CODEBASE</p><h2 class="font-display text-3xl leading-tight font-semibold">Better guidance.<br />Not a new architecture.</h2></div>
+      <ul class="space-y-6 [&_li]:flex [&_li]:gap-4 [&_svg]:mt-1 [&_svg]:text-brand [&_strong]:font-semibold [&_p]:mt-1 [&_p]:text-sm [&_p]:text-muted">
+        <li><Check size={18} /><div><strong>Existing contracts come first.</strong><p>Keep response formats, routes, and observable behavior intact.</p></div></li>
+        <li><Check size={18} /><div><strong>Work with your stack.</strong><p>Respect the project's framework, dependencies, and conventions.</p></div></li>
+        <li><Check size={18} /><div><strong>Verify over HTTP.</strong><p>Check success and failure paths, not just a successful build.</p></div></li>
+      </ul>
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+    <div class="mb-7 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p class="mb-3 text-xs font-semibold text-brand-subtle">02 / IN THE EDITOR</p><h2 class="font-display text-3xl leading-tight font-semibold">Real skills. Real sessions.</h2></div><a class="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline" href={`${repositoryUrl}#skills-in-action`}>All five in action <ArrowUpRight size={16} /></a></div>
+    <div class="grid items-start gap-7 md:grid-cols-2 [&_figure]:min-w-0 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:rounded-md [&_img]:border [&_img]:border-line [&_figcaption]:flex [&_figcaption]:items-center [&_figcaption]:gap-3 [&_figcaption]:py-4 [&_figcaption]:text-sm [&_figcaption_span]:text-xs [&_figcaption_span]:text-muted [&_figcaption_svg]:ml-auto">
+      <figure><a href={reviewImage.src} target="_blank" rel="noreferrer" aria-label="Enlarge skill invocation screenshot (opens new tab)"><Image src={reviewImage} alt="GitHub Copilot loads rest-review to review an ASP.NET Core controller" widths={[600, 1000, 1600]} sizes="(max-width: 760px) 100vw, 55vw" loading="lazy" /></a><figcaption><span>01</span> Loading the right workflow <ArrowUpRight size={16} /></figcaption></figure>
+      <figure><a href={checksImage.src} target="_blank" rel="noreferrer" aria-label="Enlarge HTTP checks screenshot (opens new tab)"><Image src={checksImage} alt="Copilot checks API behavior and the OpenAPI document during a review" widths={[600, 1000, 1600]} sizes="(max-width: 760px) 100vw, 45vw" loading="lazy" /></a><figcaption><span>02</span> Checking the API over HTTP <ArrowUpRight size={16} /></figcaption></figure>
+    </div>
+    <p class="mt-5 max-w-4xl text-xs text-muted">Captured in VS Code. Separate CLI smoke checks built both sample projects and exercised HTTP behavior; not every captured session verified HTTP behavior. See the repository for the verification notes.</p>
+  </section>
+  <section class="border-y border-brand-deep bg-brand-deep text-white"><div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 px-5 py-12 sm:px-8 md:flex-row md:items-center lg:px-12"><div><p class="mb-3 text-xs font-semibold text-white">SMALL INSTALL. FOCUSED WORKFLOW.</p><h2 class="font-display text-3xl leading-tight font-semibold">Make your next endpoint<br />a considered one.</h2></div><a class="inline-flex min-h-12 items-center justify-center gap-5 rounded-md bg-surface px-6 py-3 text-sm font-semibold text-brand hover:bg-brand-soft" href={href('install/')}>Install the skills <ArrowRight size={18} /></a></div></section>
+</Layout>

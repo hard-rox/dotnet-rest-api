@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const references = [
   {
     file: 'book-practices.md',
-    targets: ['mvc-rest-api', 'rest-analyzer', 'rest-convert', 'rest-init'],
+    targets: ['mvc-rest-api', 'rest-review', 'rest-convert', 'rest-init'],
   },
   {
     file: 'endpoint-discovery.md',

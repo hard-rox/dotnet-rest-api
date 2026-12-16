@@ -10,7 +10,7 @@ Before submitting changes, install Node.js 22.20 or later and run:
 python3 -m pip install skills-ref==0.1.1
 agentskills validate skills/minimal-rest-api
 agentskills validate skills/mvc-rest-api
-agentskills validate skills/rest-analyzer
+agentskills validate skills/rest-review
 agentskills validate skills/rest-convert
 agentskills validate skills/rest-init
 npx --yes markdownlint-cli2@0.18.1
@@ -20,3 +20,7 @@ node tests/validate.mjs
 The Node checks use the pinned `skills` CLI to test discovery, local references, shared files, and individual and combined installations into temporary projects. They also test shared-reference synchronization and links within each installed skill. Windows symlink installs are skipped. Document actual agent versions when verifying agent discovery or activation; installer support alone does not establish that an agent loaded a skill. Exercise changed .NET examples against the stated framework when possible.
 
 For a release, review the changes and attribution, publish a version tag, and test installation and lockfile restoration from the public repository. Do not publish or tag without authorization.
+
+## Website
+
+The [public website](https://hard-rox.github.io/dotnet-rest-api) showcases the skills. Use Node.js 24 LTS for the isolated [website workflow](website/README.md). From `website/`, run `npm ci`, `npm run check`, `npm run build`, `npx playwright install chromium`, and `npm test`. Keep skill content canonical under `skills/`; the website reads it during the build. Website CI checks responsive layouts, themes, links, and accessibility separately from the existing cross-platform skill checks. Pages publication requires the repository's `DEPLOY_PAGES` variable to be set to `true`.

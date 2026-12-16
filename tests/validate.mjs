@@ -12,7 +12,7 @@ const commonFiles = ['SKILL.md', 'LICENSE', 'NOTICE.md', 'references/book-practi
 const skills = {
   'minimal-rest-api': ['references/minimal-api.md', 'references/endpoint-discovery.md'],
   'mvc-rest-api': ['references/controllers.md'],
-  'rest-analyzer': [],
+  'rest-review': [],
   'rest-convert': ['references/endpoint-discovery.md'],
   'rest-init': ['references/bootstrap.md', 'references/endpoint-discovery.md'],
 };
@@ -93,7 +93,7 @@ try {
 
   for (const mode of ['symlink', 'copy']) {
     if (mode === 'symlink' && process.platform === 'win32') continue;
-    const selections = [...names.map((name) => [name]), ['minimal-rest-api', 'rest-analyzer']];
+    const selections = [...names.map((name) => [name]), ['minimal-rest-api', 'rest-review']];
     for (const selected of selections) {
       const project = join(temporary, `${mode}-${selected.join('-')}`);
       mkdirSync(project);

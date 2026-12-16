@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+	--color-page: var(--theme-page);
+	--color-surface: var(--theme-surface);
+	--color-ink: var(--theme-ink);
+	--color-muted: var(--theme-muted);
+	--color-line: var(--theme-line);
+	--color-brand: var(--theme-brand);
+	--color-brand-hover: var(--theme-brand-hover);
+	--color-brand-tint: var(--theme-brand-tint);
+	--color-brand-soft: var(--theme-brand-soft);
+	--color-brand-line: var(--theme-brand-line);
+	--color-brand-subtle: var(--theme-brand-subtle);
+	--color-brand-deep: var(--theme-brand-deep);
+	--color-brand-on: var(--theme-brand-on);
+	--color-selection: var(--theme-selection);
+	--color-selection-ink: var(--theme-selection-ink);
+	--font-body: 'DM Sans', sans-serif;
+	--font-display: 'Space Grotesk', sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
+}
+
+.code-viewer {
+	@apply flex min-w-0 items-center gap-3 rounded-md border border-brand-line bg-brand-tint p-3 pl-4 text-ink;
+}
+
+.code-viewer pre {
+	@apply m-0 min-w-0 flex-1 overflow-x-auto py-1 font-mono text-xs leading-6;
+}
+
+.copy-button {
+	@apply grid size-10 shrink-0 cursor-pointer place-items-center rounded border border-brand-line bg-surface text-brand hover:border-brand hover:bg-brand-soft;
+}
+
+:root {
+	color-scheme: light;
+	--header-height: 5rem;
+	--theme-page: #faf9fc;
+	--theme-surface: #ffffff;
+	--theme-ink: #211a2d;
+	--theme-muted: #625b6e;
+	--theme-line: #e5e0eb;
+	--theme-brand: #512bd4;
+	--theme-brand-hover: #4022aa;
+	--theme-brand-tint: #f8f6fc;
+	--theme-brand-soft: #eee9fb;
+	--theme-brand-line: #ded2f6;
+	--theme-brand-subtle: #6d5aa8;
+	--theme-brand-deep: #3b2266;
+	--theme-brand-on: #ffffff;
+	--theme-selection: #512bd4;
+	--theme-selection-ink: #ffffff;
+}
+
+html {
+	scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--theme-page: #110d1b;
+	--theme-surface: #171124;
+	--theme-ink: #f5f2fb;
+	--theme-muted: #b7aec8;
+	--theme-line: #342648;
+	--theme-brand: #b09cff;
+	--theme-brand-hover: #c1b2ff;
+	--theme-brand-tint: #1c1629;
+	--theme-brand-soft: #2d2142;
+	--theme-brand-line: #4e3b72;
+	--theme-brand-subtle: #d0c4ef;
+	--theme-brand-deep: #261a3d;
+	--theme-brand-on: #170f2b;
+	--theme-selection: #b09cff;
+	--theme-selection-ink: #170f2b;
+}

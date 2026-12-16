@@ -1,0 +1,111 @@
+---
+import { ArrowUpRight, CodeXml, Sun, Moon, Monitor, Braces, Copy } from '@lucide/astro';
+import { href, repositoryUrl } from '../lib/content';
+import '../styles/tailwind.css';
+interface Props { title?: string; description?: string }
+const { title = 'ASP.NET Core REST API skills', description = 'Five focused Agent Skills for building, reviewing, and evolving ASP.NET Core REST APIs. Install only the workflows you need.' } = Astro.props;
+const canonicalPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonical = new URL(canonicalPath, Astro.site);
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" class="tracking-normal motion-safe:scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('theme') || 'system'; } catch {}
+        const dark = preference === 'dark' || (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body class="m-0 bg-page font-body leading-relaxed text-ink selection:bg-selection selection:text-selection-ink [&_svg]:shrink-0 [&_a]:transition-colors [&_a]:motion-reduce:transition-none [&_button]:transition-colors [&_button]:motion-reduce:transition-none **:focus-visible:outline-2 **:focus-visible:outline-offset-4 **:focus-visible:outline-brand">
+    <a class="fixed -top-24 left-4 z-50 rounded bg-surface px-5 py-3 text-brand focus:top-3" href="#main">Skip to content</a>
+    <header class="sticky top-0 z-40 border-b border-line bg-surface">
+      <div class="mx-auto flex min-h-20 max-w-7xl flex-wrap items-center gap-4 px-5 py-4 sm:gap-7 sm:px-8 lg:px-12">
+        <a class="inline-flex items-center gap-2 whitespace-nowrap font-display text-base font-semibold sm:text-lg" href={href()} aria-label="REST API skills home"><Braces class="text-brand" size={25} /><span>dotnet<span class="text-muted">/rest-api</span></span></a>
+        <nav class="ml-auto flex items-center gap-4 text-sm font-medium sm:gap-5 [&_a:hover]:text-brand [&_a[aria-current=page]]:text-brand [&_a[aria-current=page]]:underline [&_a[aria-current=page]]:underline-offset-4" aria-label="Main navigation">
+          <a href={href('#skills')}>Skills</a>
+          <a href={href('install/')} aria-current={current === href('install/') ? 'page' : undefined}>Install</a>
+          <a class="hidden sm:inline-flex" href={repositoryUrl} aria-label="GitHub repository" title="GitHub repository"><CodeXml size={20} /></a>
+        </nav>
+        <div class="ml-auto flex gap-0.5 rounded-md border border-brand-line p-1 sm:ml-0 [&_button]:grid [&_button]:size-8 [&_button]:cursor-pointer [&_button]:place-items-center [&_button]:rounded [&_button]:text-muted [&_button:hover]:text-brand [&_button[aria-pressed=true]]:bg-brand-soft [&_button[aria-pressed=true]]:text-brand" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme" aria-pressed="false"><Sun size={16} /></button>
+          <button type="button" data-theme-choice="system" aria-label="System theme" title="System theme" aria-pressed="false"><Monitor size={16} /></button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><Moon size={16} /></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="mx-auto flex max-w-7xl flex-wrap items-center gap-5 px-5 py-8 text-xs text-muted sm:px-8 lg:px-12 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1 [&_a:hover]:text-brand">
+      <a class="font-display text-base font-semibold text-ink" href={href()}><Braces class="text-brand" size={20} /><span>dotnet/rest-api</span></a>
+      <p class="order-last w-full sm:order-0 sm:mr-auto sm:w-auto">Open source. MIT licensed.</p>
+      <a href={`${repositoryUrl}/blob/main/skills/minimal-rest-api/NOTICE.md`}>Attribution <ArrowUpRight size={14} /></a>
+      <a href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>Contribute <ArrowUpRight size={14} /></a>
+    </footer>
+    <template id="copy-icon"><Copy size={18} /></template>
+    <p id="copy-status" class="pointer-events-none fixed bottom-5 left-1/2 z-50 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-md bg-brand px-5 py-3 text-sm text-brand-on opacity-0 shadow-lg" role="status" aria-live="polite"></p>
+    <script>
+      const header = document.querySelector<HTMLElement>('body > header');
+      if (header) {
+        const updateHeaderHeight = () => document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+        updateHeaderHeight();
+        new ResizeObserver(updateHeaderHeight).observe(header);
+      }
+      let preference = 'system';
+      try { preference = localStorage.getItem('theme') || 'system'; } catch {}
+      if (!['light', 'dark', 'system'].includes(preference)) preference = 'system';
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme() {
+        document.documentElement.dataset.theme = preference === 'dark' || (preference === 'system' && media.matches) ? 'dark' : 'light';
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference));
+        });
+      }
+      applyTheme();
+      media.addEventListener('change', applyTheme);
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((button) => {
+        button.addEventListener('click', () => {
+          preference = button.dataset.themeChoice || 'system';
+          try { localStorage.setItem('theme', preference); } catch {}
+          applyTheme();
+        });
+      });
+      const status = document.querySelector<HTMLElement>('#copy-status');
+      const copyIcon = document.querySelector<HTMLTemplateElement>('#copy-icon');
+      let timeout: ReturnType<typeof setTimeout>;
+      document.querySelectorAll<HTMLButtonElement>('[data-copy], [data-copy-base64]').forEach((button) => {
+        if (button.hasAttribute('data-copy-base64') && copyIcon) button.replaceChildren(copyIcon.content.cloneNode(true));
+        button.addEventListener('click', async () => {
+          if (!status) return;
+          clearTimeout(timeout);
+          const encoded = button.dataset.copyBase64;
+          const copiedText = button.dataset.copy ?? (encoded
+            ? new TextDecoder().decode(Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0)))
+            : '');
+          try {
+            await navigator.clipboard.writeText(copiedText);
+            status.textContent = 'Copied to clipboard';
+          } catch { status.textContent = 'Copy unavailable. Select and copy the text.'; }
+          status.classList.replace('opacity-0', 'opacity-100');
+          timeout = setTimeout(() => status.classList.replace('opacity-100', 'opacity-0'), 3500);
+        });
+      });
+    </script>
+  </body>
+</html>

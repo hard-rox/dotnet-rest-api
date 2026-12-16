@@ -4,3 +4,7 @@
 .venv/
 node_modules/
 __pycache__/
+website/dist/
+website/.astro/
+website/playwright-report/
+website/test-results/

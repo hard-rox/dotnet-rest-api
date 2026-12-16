@@ -1,0 +1,25 @@
+---
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import CopyCode from '../../components/CopyCode.astro';
+import Markdown from '../../components/Markdown.astro';
+import { skills, href, repositoryUrl } from '../../lib/content';
+export function getStaticPaths() {
+  return skills.map((skill) => ({ params: { slug: skill.slug }, props: { skill } }));
+}
+const { skill } = Astro.props;
+---
+<Layout title={`${skill.title} | REST API skills`} description={skill.description}>
+  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16 lg:px-12">
+    <aside class="self-start text-sm md:sticky md:top-[calc(var(--header-height)+2rem)] [&>a]:inline-flex [&>a]:items-center [&>a]:gap-2 [&>a]:font-medium [&>a:hover]:text-brand"><a href={href('#skills')}><ArrowLeft size={16} /> All skills</a><nav class="my-6 flex flex-wrap gap-x-5 gap-y-3 border-l border-brand-line pl-4 md:flex-col md:gap-4 [&_a:hover]:text-brand [&_a[aria-current=page]]:text-brand [&_a[aria-current=page]]:underline [&_a[aria-current=page]]:underline-offset-4" aria-label="Skills">{skills.map((item) => <a href={href(`skills/${item.slug}/`)} aria-current={item.slug === skill.slug ? 'page' : undefined}>{item.title}</a>)}</nav><a href={href('install/')}>Installation <ArrowUpRight size={16} /></a></aside>
+    <article class="min-w-0 max-w-4xl [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:font-display [&>h2]:text-2xl [&>h2]:font-semibold">
+      <p class="text-xs font-semibold wrap-anywhere text-brand-subtle">{skill.category.toUpperCase()} / {skill.slug}</p>
+      <h1 class="my-6 font-display text-4xl leading-tight font-semibold wrap-anywhere sm:text-5xl">{skill.title}</h1><p class="mb-8 text-lg text-muted">{skill.description}</p>
+      <h2>Install this skill</h2><CopyCode text={`npx skills add hard-rox/dotnet-rest-api --skill ${skill.slug}`} />
+      <h2>Try it in your project</h2><CopyCode text={skill.prompt} label="Copy example prompt" />
+      <div class="my-9 flex flex-wrap justify-between gap-3 border-y border-line py-5 text-xs text-muted">The guidance below comes directly from the skill.<a class="inline-flex items-center gap-1 text-brand underline" href={`${repositoryUrl}/blob/main/skills/${skill.slug}/SKILL.md`}>View source <ArrowUpRight size={14} /></a></div>
+      <Markdown html={skill.html} />
+      <p class="my-9 flex flex-wrap justify-between gap-3 border-y border-line py-5 text-xs text-muted">MIT licensed.<a class="inline-flex items-center gap-1 text-brand underline" href={`${repositoryUrl}/blob/main/skills/${skill.slug}/NOTICE.md`}>Attribution <ArrowUpRight size={14} /></a></p>
+    </article>
+  </div>
+</Layout>

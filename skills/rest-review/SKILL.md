@@ -1,5 +1,5 @@
 ---
-name: rest-analyzer
+name: rest-review
 description: >
   Review or audit existing ASP.NET Core REST endpoints against REST practices.
   Use for read-only analysis of Minimal APIs or MVC controllers, HTTP contracts,
@@ -8,7 +8,7 @@ license: MIT
 compatibility: ASP.NET Core projects using Minimal APIs or MVC controllers.
 ---
 
-# REST API Analyzer
+# REST API Review
 
 Analyze the requested endpoints without modifying files. If the user subsequently requests fixes, treat implementation as a separate task and follow the project's architecture. Existing contracts and explicit requirements take precedence over defaults. Consult [REST practices](./references/book-practices.md) and [attribution](./NOTICE.md).
 
