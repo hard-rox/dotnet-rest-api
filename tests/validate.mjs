@@ -8,7 +8,7 @@ import { stripVTControlCharacters } from 'node:util';
 import { syncReferences } from '../scripts/sync-references.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const commonFiles = ['SKILL.md', 'LICENSE', 'NOTICE.md', 'references/book-practices.md'];
+const commonFiles = ['SKILL.md', 'LICENSE', 'NOTICE.md', 'references/book-practices.md', 'references/book-practices-guide.md'];
 const skills = {
   'minimal-rest-api': ['references/minimal-api.md', 'references/endpoint-discovery.md'],
   'mvc-rest-api': ['references/controllers.md'],
@@ -24,7 +24,7 @@ assert.deepEqual(syncReferences(root, { check: true }), [], 'shared references a
 
 for (const name of names) {
   assert.deepEqual(readFileSync(join(root, 'LICENSE')), readFileSync(join(skillPath(name), 'LICENSE')));
-  for (const file of ['NOTICE.md', 'references/book-practices.md']) {
+  for (const file of ['NOTICE.md', 'references/book-practices.md', 'references/book-practices-guide.md']) {
     assert.deepEqual(readFileSync(join(skillPath(name), file)), readFileSync(join(skillPath(names[0]), file)));
   }
 }
@@ -68,6 +68,7 @@ try {
     const references = join(fixture, 'skills', name, 'references');
     mkdirSync(references, { recursive: true });
     writeFileSync(join(references, 'book-practices.md'), 'book practices\n');
+    writeFileSync(join(references, 'book-practices-guide.md'), 'book practices guide\n');
     if (skills[name].includes('references/endpoint-discovery.md')) {
       writeFileSync(join(references, 'endpoint-discovery.md'), 'endpoint discovery\n');
     }

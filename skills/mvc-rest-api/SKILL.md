@@ -10,7 +10,7 @@ compatibility: ASP.NET Core MVC; adapt examples to the project's target framewor
 
 # MVC REST APIs
 
-Follow the user's requirements, repository instructions, existing controllers, services, dependencies, and HTTP contracts. Do not migrate controllers to Minimal APIs unless explicitly requested. Consult [REST practices](./references/book-practices.md), [controller examples](./references/controllers.md), and [attribution](./NOTICE.md).
+Follow the user's requirements, repository instructions, existing controllers, services, dependencies, and HTTP contracts. Do not migrate controllers to Minimal APIs unless explicitly requested. Consult [REST practices](./references/book-practices.md), the [detailed practice guide](./references/book-practices-guide.md), [controller examples](./references/controllers.md), and [attribution](./NOTICE.md).
 
 ## Workflow
 

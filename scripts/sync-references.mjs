@@ -8,6 +8,10 @@ const references = [
     targets: ['mvc-rest-api', 'rest-review', 'rest-convert', 'rest-init'],
   },
   {
+    file: 'book-practices-guide.md',
+    targets: ['mvc-rest-api', 'rest-review', 'rest-convert', 'rest-init'],
+  },
+  {
     file: 'endpoint-discovery.md',
     targets: ['rest-convert', 'rest-init'],
   },

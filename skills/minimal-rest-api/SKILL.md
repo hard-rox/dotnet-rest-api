@@ -12,7 +12,7 @@ compatibility: ASP.NET Core; adapt examples to the project's target framework.
 
 Follow the user's requirements, repository instructions, existing architecture, dependencies, and API contracts before the defaults below. Use this skill to implement endpoints, not to initialize a project, perform a standalone review, or convert controllers. For an established MVC project, preserve its controller architecture unless conversion is explicitly requested.
 
-Consult the bundled [REST practices](./references/book-practices.md), [Minimal API examples](./references/minimal-api.md), and [attribution](./NOTICE.md). Examples are illustrative, target .NET 10 where stated, and require adaptation to earlier versions.
+Consult the bundled [REST practices](./references/book-practices.md), [detailed practice guide](./references/book-practices-guide.md), [Minimal API examples](./references/minimal-api.md), and [attribution](./NOTICE.md). Examples are illustrative, target .NET 10 where stated, and require adaptation to earlier versions.
 
 ## Workflow
 

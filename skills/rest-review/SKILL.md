@@ -10,7 +10,7 @@ compatibility: ASP.NET Core projects using Minimal APIs or MVC controllers.
 
 # REST API Review
 
-Analyze the requested endpoints without modifying files. If the user subsequently requests fixes, treat implementation as a separate task and follow the project's architecture. Existing contracts and explicit requirements take precedence over defaults. Consult [REST practices](./references/book-practices.md) and [attribution](./NOTICE.md).
+Analyze the requested endpoints without modifying files. If the user subsequently requests fixes, treat implementation as a separate task and follow the project's architecture. Existing contracts and explicit requirements take precedence over defaults. Consult [REST practices](./references/book-practices.md), the [detailed practice guide](./references/book-practices-guide.md), and [attribution](./NOTICE.md).
 
 ## Review workflow
 

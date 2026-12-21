@@ -10,7 +10,7 @@ compatibility: ASP.NET Core; examples target .NET 10 and require adaptation for 
 
 # Initialize a Minimal REST API
 
-Use this workflow when the user requests a new ASP.NET Core API project. Follow repository instructions and avoid overwriting existing files. Do not assume a database, authentication scheme, deployment environment, or framework upgrade. For a requested conversion of existing controllers, preserve their contracts and use a conversion workflow instead. Consult [REST practices](./references/book-practices.md), [bootstrap examples](./references/bootstrap.md), [endpoint discovery](./references/endpoint-discovery.md), and [attribution](./NOTICE.md).
+Use this workflow when the user requests a new ASP.NET Core API project. Follow repository instructions and avoid overwriting existing files. Do not assume a database, authentication scheme, deployment environment, or framework upgrade. For a requested conversion of existing controllers, preserve their contracts and use a conversion workflow instead. Consult [REST practices](./references/book-practices.md), the [detailed practice guide](./references/book-practices-guide.md), [bootstrap examples](./references/bootstrap.md), [endpoint discovery](./references/endpoint-discovery.md), and [attribution](./NOTICE.md).
 
 ## Workflow
 

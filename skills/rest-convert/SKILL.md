@@ -10,7 +10,7 @@ compatibility: ASP.NET Core projects; preserve existing target framework and con
 
 # Convert Controllers to Minimal APIs
 
-Only convert controllers or actions explicitly selected by the user. Preserve routes, HTTP methods, status codes, headers, serialization, validation and error shapes, authorization, dependencies, and observable behavior. Ask before an unavoidable breaking contract change. Do not upgrade the framework, replace dependencies, or migrate unrelated endpoints by default. Consult [REST practices](./references/book-practices.md) and [attribution](./NOTICE.md).
+Only convert controllers or actions explicitly selected by the user. Preserve routes, HTTP methods, status codes, headers, serialization, validation and error shapes, authorization, dependencies, and observable behavior. Ask before an unavoidable breaking contract change. Do not upgrade the framework, replace dependencies, or migrate unrelated endpoints by default. Consult [REST practices](./references/book-practices.md), the [detailed practice guide](./references/book-practices-guide.md), and [attribution](./NOTICE.md).
 
 ## Workflow
 
