@@ -90,6 +90,14 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
     public async ValueTask<bool> TryHandleAsync(
         HttpContext context, Exception exception, CancellationToken cancellationToken)
     {
+        if (exception is BadHttpRequestException badRequest)
+        {
+            await Results.Problem(statusCode: badRequest.StatusCode,
+                extensions: new Dictionary<string, object?> { ["code"] = ApiErrors.ForStatus(badRequest.StatusCode) })
+                .ExecuteAsync(context);
+            return true;
+        }
+
         logger.LogError(exception, "Unhandled request error; trace {TraceId}", Activity.Current?.Id);
         await Results.Problem(statusCode: StatusCodes.Status500InternalServerError,
             title: "An unexpected error occurred",
@@ -113,4 +121,4 @@ public sealed class HealthEndpoints : IEndpoint
 }
 ```
 
-`UseStatusCodePages` handles otherwise empty error responses; it does not rewrite an existing body. Applications must configure and test binding, validation, authentication, and authorization handlers separately where they write their own responses. Extend the error catalog and map each documented domain failure explicitly. Never expose exception messages to clients.
+`UseStatusCodePages` handles otherwise empty error responses; it does not rewrite an existing body. In Development, Minimal APIs throw `BadHttpRequestException` for malformed route values and JSON bodies, so the exception handler returns that exception's client-error status instead of 500. Applications must configure and test binding, validation, authentication, and authorization handlers separately where they write their own responses. Extend the error catalog and map each documented domain failure explicitly. Never expose exception messages to clients.

@@ -58,7 +58,7 @@ public sealed record PlaceResponse(Guid Id, string Name, decimal Latitude, decim
 
 **Practice:** Choose a status that describes the HTTP outcome and include a documented machine-readable code for application-specific handling. Keep exception details and secrets out of responses.
 
-**Example:** Return `400 Bad Request` with Problem Details and an extension such as `code: "place.invalid_coordinates"` for invalid coordinates; use `404 Not Found` when the requested place does not exist.
+**Example:** Return `400 Bad Request` with Problem Details and an extension such as `code: "PLACE_INVALID_COORDINATES"` for invalid coordinates; use `404 Not Found` when the requested place does not exist.
 
 **Problem solved:** Clients can distinguish failure cases without parsing message text, while operators avoid leaking internal diagnostics.
 
@@ -74,7 +74,7 @@ public sealed record PlaceResponse(Guid Id, string Name, decimal Latitude, decim
 
 **Practice:** Paginate collections, cap caller-selected page sizes, and use deterministic ordering with a unique tie-breaker.
 
-**Example:** Order places by `Name` and then `Id`, accept a bounded `pageSize`, and return the effective page size and a continuation token in collection metadata.
+**Example:** Order places by `Name` and then `Id`, accept `page` and a bounded `pageSize`, and return the page, effective page size, and totals in `meta`.
 
 **Problem solved:** Bounded, stable pages avoid unbounded responses and reduce duplicates or omissions as clients traverse a changing collection.
 
@@ -82,7 +82,7 @@ public sealed record PlaceResponse(Guid Id, string Name, decimal Latitude, decim
 
 **Practice:** Provide useful sub-resources and, where needed, allow only documented, bounded expansions. Avoid loading every relationship by default; batch or project data to prevent N+1 database queries.
 
-**Example:** Accept `?include=owner` only when `owner` is allowlisted, reject unknown include names, and limit expanded collection sizes.
+**Example:** Accept `?embed=owner` only when `owner` is allowlisted, reject unknown embed names, and limit expanded collection sizes.
 
 **Problem solved:** Clients can fetch the data they need without either a burst of per-resource requests or oversized responses containing irrelevant data.
 

@@ -2,7 +2,7 @@
 
 Edit the relevant skill under `skills/`. Keep frontmatter names aligned with directory names, descriptions specific to each workflow, references local to the skill directory, and instructions compatible with existing project conventions. Each skill must work when installed alone. Do not copy copyrighted book excerpts into the repository.
 
-The bundled `LICENSE` and `NOTICE.md` are identical across all five skills. The canonical `book-practices.md` and `endpoint-discovery.md` references live under `skills/minimal-rest-api/references/`. Edit those copies, then run `node scripts/sync-references.mjs` to update the self-contained copies in the other skills. Run `node scripts/sync-references.mjs --check` to check for drift without changing files.
+The bundled `LICENSE` and `NOTICE.md` are identical across all five skills. The canonical `book-practices.md`, `book-practices-guide.md`, and `endpoint-discovery.md` references live under `skills/minimal-rest-api/references/`. Edit those copies, then run `node scripts/sync-references.mjs` to update the self-contained copies in the other skills. Run `node scripts/sync-references.mjs --check` to check for drift without changing files.
 
 Before submitting changes, install Node.js 22.20 or later and run:
 
@@ -23,4 +23,4 @@ For a release, review the changes and attribution, publish a version tag, and te
 
 ## Website
 
-The [public website](https://hard-rox.github.io/dotnet-rest-api) showcases the skills. Use Node.js 24 LTS for the isolated [website workflow](website/README.md). From `website/`, run `npm ci`, `npm run check`, `npm run build`, `npx playwright install chromium`, and `npm test`. Keep skill content canonical under `skills/`; the website reads it during the build. Website CI checks responsive layouts, themes, links, and accessibility separately from the existing cross-platform skill checks. Pages publication requires the repository's `DEPLOY_PAGES` variable to be set to `true`.
+The [public website](https://hard-rox.github.io/dotnet-rest-api) showcases the skills. Use Node.js 24 LTS for the isolated [website workflow](website/README.md). From `website/`, run `npm ci`, `npm run check`, `npm run build`, `npx playwright install chromium`, and `npm test`. Keep skill content canonical under `skills/`; the website reads it during the build. Website CI checks responsive layouts, themes, links, and accessibility separately from the existing cross-platform skill checks. Pushes to `main` and manual runs on `main` publish to GitHub Pages after these checks pass.

@@ -16,7 +16,7 @@ This repository maintains five installable ASP.NET Core Agent Skills and an Astr
 - Edit the relevant skill under `skills/<skill-name>/` and keep `name` in `SKILL.md` aligned with the directory name.
 - Keep descriptions specific to the workflow. The five skills must work when installed alone.
 - Do not copy copyrighted book excerpts into the repository.
-- Shared canonical references are maintained in `skills/minimal-rest-api/references/`; after changing `book-practices.md` or `endpoint-discovery.md`, run `node scripts/sync-references.mjs` and verify with `node scripts/sync-references.mjs --check`.
+- Shared canonical references are maintained in `skills/minimal-rest-api/references/`; after changing `book-practices.md`, `book-practices-guide.md`, or `endpoint-discovery.md`, run `node scripts/sync-references.mjs` and verify with `node scripts/sync-references.mjs --check`.
 - Preserve relative links in skill Markdown and keep linked files within an individually installed skill.
 - Exercise changed .NET examples against the target framework documented by the skill; HTTP examples should include success and relevant failure behavior.
 

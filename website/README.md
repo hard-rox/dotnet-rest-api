@@ -32,7 +32,7 @@ The root `.mcp.json` configures the official remote Astro Docs server at <https:
 
 ## GitHub Pages
 
-The single website workflow validates every pull request. Publication is opt-in: select **Settings > Pages > Source > GitHub Actions** and set the repository Actions variable `DEPLOY_PAGES` to `true`. Pushes to `main` and manual runs on `main` then deploy after the browser tests pass.
+The single website workflow validates every pull request. Pushes to `main` and manual runs on `main` also deploy after the browser tests pass. Deployment requires **Settings > Pages > Source** to be set to **GitHub Actions**.
 
 The production URL defaults to `https://hard-rox.github.io/dotnet-rest-api` without a trailing slash. The build derives the base path from `SITE_URL`; override it with the repository Actions variable only when deploying elsewhere. The canonical URL and Open Graph URL omit the trailing slash. Astro's `trailingSlash: 'ignore'` does not enforce one, though GitHub Pages may normalize directory URLs such as skill pages to a trailing slash. For a local override, set `SITE_URL` before both build and tests.
 
